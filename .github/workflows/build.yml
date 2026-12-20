@@ -1,17 +1,17 @@
-name: Build jar
+name: Build launcher
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-node@v4
         with:
-          distribution: temurin
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew build --no-daemon
+          node-version: 20
+      - run: npm install
+      - run: npm test
+      - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: DenezoClient-jar
-          path: build/libs/*.jar
+          name: DenezoClient
+          path: dist/*.exe
